@@ -9,9 +9,7 @@ trazem seus denominadores explícitos.
 \subsection{Panorama, Veículos e Contribuições (QP1)}
 
 A adoção do PADS cresceu rápido: \nAnoDoisQuatro\ estudos em 2024, \nAnoDoisCinco\
-em 2025 e \nAnoDoisSeis\ em 2026 (\pctAnoDoisSeis, Figura~\ref{fig:ano_contrib},
-onde~\cite{zeebaree_three-class_2027} consta em 2027 no Zotero, mas tem DOI de
-2026). Predominam anais (\nAnais/\nTotal) e periódicos (\nPeriodicos/\nTotal),
+em 2025 e \nAnoDoisSeis\ em 2026 (\pctAnoDoisSeis; Figura~\ref{fig:ano_contrib})\footnote{\cite{zeebaree_three-class_2026} consta como 2027 no Zotero, mas DOI e publicação antecipada são de 2026.}. Predominam anais (\nAnais/\nTotal) e periódicos (\nPeriodicos/\nTotal),
 além de \nPreprints\ \textit{preprints} (\nPreArxiv\ arXiv, \nPreMedrxiv\
 medRxiv, \nPreRS\ Research Square e \nPreJMIR\ JMIR Preprints).
 
@@ -25,9 +23,9 @@ em~\cite{abioye_improving_2025}, enquanto \nMultiBase\ combinam outras bases
 (\nOutroPublico\ públicas e \nPrivadoProprio\ privadas, com \nMultiBaseSobrep\
 sobreposições).
 
-\begin{figure}[htb]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{figuras/fig2_ano_contribuicao.pdf}
+\includegraphics[width=0.62\textwidth]{figuras/fig2_ano_contribuicao.pdf}
 \caption{Distribuição dos \nTotal\ estudos por ano e tipo de contribuição.}
 \label{fig:ano_contrib}
 \end{figure}
@@ -40,11 +38,10 @@ entram como apoio, salvo dois estudos restritos ao
 questionário~\cite{ouabd_parkinsons_2026,padilha_parkinsons_2024}. Entre os
 \nModIMU\ trabalhos com IMU, \nTarIMUTodas/\nModIMU\ usam todas as 11 tarefas
 motoras, \nTarIMUSubconj/\nModIMU\ apenas um subconjunto e \nPunhoIMUAmbos/\nModIMU\
-ambos os punhos, havendo omissões de relato (\nTarIMUNaoRep/\nModIMU\ sem
-detalhar tarefas, \nPunhoIMUNaoRep/\nModIMU\ sem especificar punho e
-\nSensIMUVazio/\nModIMU\ sem informar sensores~\cite{xing_asa-dsnet_2025}, além de
-``IMU de 6 canais'' na categoria Outro~\cite{wei_sgc-rml_2026}, sendo os outros
-dois registros sem campo de sensores os estudos sem IMU).
+ambos os punhos. Omitem tarefas \nTarIMUNaoRep/\nModIMU, punho
+\nPunhoIMUNaoRep/\nModIMU\ e sensores \nSensIMUVazio/\nModIMU~\cite{xing_asa-dsnet_2025};
+\cite{wei_sgc-rml_2026} cita só ``IMU de 6 canais'' (Outro). Os outros dois
+registros sem sensores são os estudos sem IMU.
 
 O $N$ amostral consta em \nPartRep/\nTotal\ artigos (\nPartMin--\nPartMax\
 participantes, mediana \nPartMediana). Frente ao PADS oficial (276~PD, 79~HC,
@@ -52,8 +49,8 @@ participantes, mediana \nPartMediana). Frente ao PADS oficial (276~PD, 79~HC,
 \cite{zannat_label-efficient_2026} (291/79/99) e~\cite{vu_simple_2026} (HC=114 e
 DD=79 invertidos). Domina PD$\times$HC (\nCenPDHC/\nTotal, \pctCenPDHC),
 enquanto PD$\times$DD (\nCenPDDD/\nTotal), 3 classes (classificação simultânea
-PD, DD e HC, \nCenTresClasses/\nTotal), DD contra HC (DD$\times$HC,
-\nCenDDHC/\nTotal) e outros recortes (Outro, \nCenOutro/\nTotal) aparecem menos.
+PD, DD e HC, \nCenTresClasses/\nTotal), DD$\times$HC (\nCenDDHC/\nTotal)
+e outros recortes (Outro, \nCenOutro/\nTotal) aparecem menos.
 
 \input{tabelas/tab2_recorte}
 
@@ -66,7 +63,7 @@ BOSS/\textit{embeddings} (\nRepTF/\nTotal\ cada). Como a categoria ``Série brut
 reuniu sinais puros e pré-processados, a análise dos \nModIMU\ estudos com IMU
 mostra preparos muito distintos: oito removem o transiente vibratório inicial, em regra de 0,5~s como
 no artigo-base~\cite{varghese_machine_2024} (e 1~s em um caso). Na filtragem,
-cinco corrigem a gravidade por $\ell_1$-\textit{trend filtering} ou pelo
+cinco removem a gravidade (tendência) por $\ell_1$-\textit{trend filtering} ou pelo
 \textit{script} oficial~\cite{padilha_identificacao_2025}, quatro aplicam
 filtros passa-faixa ou Butterworth até 20~Hz~\cite{win_checkpd_2026}, dois
 decompõem sub-bandas na própria rede e dois declaram não filtrar, havendo ainda
@@ -79,16 +76,16 @@ ao treino ou ao sujeito~\cite{djemaa_quantifying_2026} e cinco sem explicitar o
 escopo), dois citam normalização genérica e os demais omitem a etapa.
 
 Na modelagem (Figura~\ref{fig:cen_fam}), a família DL lidera (\nFamDL/\nTotal,
-\pctFamDL), seguido de ML clássico (\nFamML/\nTotal),
+\pctFamDL), seguida de ML clássico (\nFamML/\nTotal),
 híbridos/\textit{ensemble} (\nFamHybrid), generativos (\nFamGen) e
 auto-supervisionados (SSL, \nFamSSL), com foco em PD$\times$HC. No
 desbalanceamento, \nBalNenhum/\nTotal\ não aplicam correção, e o restante usa
-perturbações ou ponderação (\nBalOutro), SMOTE (\nBalSMOTE) e GANs (\nBalGAN),
+perturbações (ruído, escala) ou ponderação de classes (\nBalOutro), SMOTE (\nBalSMOTE) e GANs (\nBalGAN),
 com \nBalNaoRep\ sem relato e \nBalNA\ N/A.
 
-\begin{figure}[htb]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{figuras/fig3_cenario_familia.pdf}
+\includegraphics[width=0.62\textwidth]{figuras/fig3_cenario_familia.pdf}
 \caption{Cenários de classificação vs.\ famílias de algoritmos ($N=\nTotal$).}
 \label{fig:cen_fam}
 \end{figure}
@@ -99,8 +96,9 @@ Pela Tabela~\ref{tab:validacao}, \textit{k-fold} (validação cruzada em $k$ dob
 \nValKfold/\nTotal) predomina, com \textit{hold-out} (partição fixa treino/teste,
 \nValHoldout), enquanto CV aninhada (\nValAninhada) e LOSO
 (\textit{leave-one-subject-out}, \nValLOSO~\cite{sridhar_early_2026}) são raras.
-Embora \nUnidPart/\nAplicaveisVaz\ (\pctUnidPart) preditivos dividam por
-participante (6 inferidos, 5 sem relato), a Figura~\ref{fig:risco_vaz} mostra
+\nUnidPart/\nAplicaveisVaz\ (\pctUnidPart) preditivos dividem por
+participante (16 explícitos, 6 inferidos) e 5 não relatam a unidade de partição;
+ainda assim, a Figura~\ref{fig:risco_vaz} mostra
 que só \nRiscoBaixo/\nAplicaveisVaz\ (\pctRiscoBaixoAplic) mantêm risco baixo de
 vazamento (Seção~\ref{sec:desvio_qa}). Outros \nRiscoModerado\ têm risco de
 vazamento moderado (pré-processamento omitido) e \nRiscoAlto, alto, por
@@ -110,15 +108,15 @@ balanceamento ou janelamento pré-\textit{split}~%
 \input{tabelas/tab3_validacao}
 
 Nenhum estudo fez validação externa entre bases (\nValExtSim/\nTotal): embora
-\nMultiBase\ combinem bases e~\cite{abioye_improving_2025} cite o PADS para
-generalização, todos retreinaram internamente. Nas métricas, F1
-(\nMetFOne/\nTotal) e acurácia (\nMetAcc/\nTotal) superam Bal.\ Acc.\
-(\nMetBalAcc/\nTotal) e AUC (\nMetAUC/\nTotal). A Tabela~\ref{tab:desempenho}
+\nMultiBase\ combinem bases (retreinando internamente) e~\cite{abioye_improving_2025}
+cite o PADS como validação externa, não há relato de teste independente sobre
+sinais inerciais. Nas métricas, F1 (\nMetFOne/\nTotal) e acurácia (\nMetAcc/\nTotal) superam Bal.\
+Acc.\ (\nMetBalAcc/\nTotal) e AUC (\nMetAUC/\nTotal). A Tabela~\ref{tab:desempenho}
 lista o melhor resultado por \texttt{row\_id}, sem comparação direta.
 
-\begin{figure}[htb]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{figuras/fig4_risco_vazamento.pdf}
+\includegraphics[width=0.66\textwidth]{figuras/fig4_risco_vazamento.pdf}
 \caption{Risco de vazamento por unidade (a) e separação por sujeito (b).}
 \label{fig:risco_vaz}
 \end{figure}
@@ -133,18 +131,18 @@ Qualidade metodológica média (QA): \qaMediaPct\ (mediana \qaMedianaPct,
 vão bem, mas falham QA4 (parcial: \nQAQuatroPart/\nTotal) e QA5:
 \nCodDisponivel/\nTotal\ (\pctCodDisponivel) abrem
 código~\cite{mohtavipour_deep_2026,xu_adaptive_2024,wei_sgc-rml_2026} ou
-ambos~\cite{varghese_machine_2024}.
+código e dados~\cite{varghese_machine_2024}.
 
-\begin{figure}[htb]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{figuras/fig5_qa.pdf}
+\includegraphics[width=0.62\textwidth]{figuras/fig5_qa.pdf}
 \caption{Distribuição das respostas de qualidade (QA1--QA5) nos \nTotal\ estudos.}
 \label{fig:qa}
 \end{figure}
 
 \subsection{Lacunas Identificadas e Oportunidades (QP5)}
 
-A Tabela~\ref{tab:lacunas} sintetiza cinco lacunas (\nSemLimitacao\ sem limitações
+A Tabela~\ref{tab:lacunas} sintetiza cinco lacunas (\nSemLimitacao\ estudos sem limitações declaradas
 e \nSemLacuna\ sem trabalhos futuros): multimodalidade/explicabilidade
 (XAI)/calibração (\nLacunaMultimodalXAI/\nTotal), severidade/vida livre
 (\nLacunaLongitSev/\nTotal), coortes externas (\nLacunaValExt/\nTotal) e
@@ -156,15 +154,15 @@ código/dados e \pctCodNaoRep\ sem menção.
 \subsection{Literatura Cinzenta: Preprints e Análise de Sensibilidade}
 \label{sec:preprints}
 
-Os \nPreprints\ \textit{preprints} (2026, DL, Tabela~\ref{tab:preprints}) focam
-PD$\times$HC (só 1 em PD$\times$DD), com QA média maior (\qaMediaPrePct\
-vs.\ \qaMediaRevPct) e mais risco baixo de vazamento pelo controle no
-\textit{augmentation}~\cite{djemaa_quantifying_2026}, salvo risco alto de
-vazamento por janelamento~\cite{zannat_label-efficient_2026}. Sem eles
-($n=\nRevisadosPares$), 2026 cai (\pctAnoDoisSeis\ a \pctRevAnoDoisSeis,
-\nRevAnoDoisSeis/\nRevisadosPares), risco baixo de vazamento (\pctRiscoBaixoAplic\
-a \pctRevRiscoBaixoAplic) e código (\pctCodDisponivel\ a \pctRevCodDisp),
-mantendo DL, PD$\times$HC (PD$\times$DD: \pctRevPDDD\ vs.\ \pctCenPDDD) e
-\nValExtSim/\nRevisadosPares\ em validação externa.
+Os \nPreprints\ \textit{preprints} (todos de 2026, DL; Tabela~\ref{tab:preprints})
+focam PD$\times$HC (1 em PD$\times$DD). Sua QA média maior (\qaMediaPrePct\
+vs.\ \qaMediaRevPct) reflete, em parte, a seleção (QA $\ge 70\%$ foi critério
+de manutenção, Seção~\ref{sec:desvio_qa}). Têm mais risco baixo de vazamento pelo
+controle no \textit{augmentation}~\cite{djemaa_quantifying_2026}, exceto
+\cite{zannat_label-efficient_2026}, de risco alto por janelamento. Sem eles
+($n=\nRevisadosPares$), 2026 passa de 51,7\% a 39,1\% (9/23; esperado, pois
+todos os preprints são de 2026), o risco baixo de vazamento de 37,0\% a 28,6\%
+e o código de 13,8\% a 8,7\%; DL, PD$\times$HC e 0/23 em validação externa se
+mantêm, e PD$\times$DD sobe de 51,7\% a 60,9\%.
 
 \input{tabelas/tab6_preprints}

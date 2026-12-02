@@ -52,15 +52,16 @@ somaram-se ao Google Scholar (\nScholarDireto\ + \nSnowballing\ =
 \nImportados\ importações.
 
 Adotamos quatro critérios de inclusão (\textbf{CI1}: uso do PADS, \textbf{CI2}:
-publicação entre o lançamento do PADS, em 05/01/2024 no artigo e 25/03/2024 no
-PhysioNet, e 12/11/2026, \textbf{CI3}: artigo completo revisado por pares e
+publicação entre 05/01/2024 (artigo-base; PhysioNet em 25/03/2024) e 12/11/2026,
+\textbf{CI3}: artigo completo revisado por pares e
 \textbf{CI4}: inglês ou português) e seis de exclusão (\textbf{CE1}: citação
 apenas relacionada, \textbf{CE2}: literatura cinzenta (sem revisão formal: \textit{preprints}, livros e resumos), \textbf{CE3}:
 revisões/\textit{surveys}, \textbf{CE4}: duplicatas ou versões preliminares, \textbf{CE5}: sem texto completo e \textbf{CE6}: outro
 idioma). Dos \nImportados\ registros, removemos \nDuplicados\ duplicados e
 triamos \nTriados, resultando em \nRejeitados\ rejeitados (\nRejCEUm\ por
-CI1/CE1, \nRejCETres\ por CE3 e \nRejCEDois\ por CE2, sendo \nRejMetadados\ por
-metadados e \nRejTexto\ em texto completo, 0 isoladas por CE5 ou CE6) e
+CI1/CE1, \nRejCETres\ por CE3 e \nRejCEDois\ por CE2; dos \nRejeitados,\
+\nRejMetadados\ saíram na triagem por metadados e \nRejTexto\ em texto completo, sem
+exclusões isoladas por CE5 ou CE6) e
 \nAceitos\ incluídos (Figura~\ref{fig:fluxo}).
 
 \begin{figure}[htbp]
@@ -98,9 +99,9 @@ metadados e \nRejTexto\ em texto completo, 0 isoladas por CE5 ou CE6) e
 
 \textbf{Desvio declarado e casos limítrofes:} apesar de CE2 e CI3 excluírem
 literatura cinzenta, mantivemos os \nPreprints\ \textit{preprints} localizados como
-desvio declarado do protocolo. Em uma base recente (2024) e com corpus revisado
-ainda reduzido ($n=\nRevisadosPares$), esses manuscritos de 2026 atendem a CI1 e
-CI4, alcançam qualidade metodológica mínima ($\ge 70\%$, faixa de 70\% a 90\%) e
+desvio declarado do protocolo. Como o dataset é recente (2024) e o corpus revisado
+é reduzido ($n=\nRevisadosPares$), esses manuscritos de 2026 atendem a CI1 e CI4,
+obtiveram QA entre 70\% e 90\% (limiar de manutenção, aplicado só a eles) e
 registram debates sobre vazamento em \textit{augmentation}~\cite{djemaa_quantifying_2026},
 sem versão publicada até o corte. Os outros dez registros rejeitados em CE2
 permaneceram excluídos (nove sem uso confirmado do PADS em CI1 e um resumo de
@@ -115,22 +116,20 @@ completas.
 
 \textbf{Qualidade metodológica (QA1--QA5):} avaliamos definição da tarefa (QA1),
 recorte (QA2), prevenção de vazamento entre sujeitos (QA3), métricas ao
-desbalanceamento (QA4) e replicabilidade/código (QA5) em \textit{Yes}=1,0,
-\textit{Partially}=0,5 e \textit{No}=0,0, como escore descritivo distinto do
-risco de vazamento. Itens \textit{N/A} (\cite{abola_differentiating_2025} em
-análise estatística e \cite{ren_baseline_2026} em linha de base sem modelo
-preditivo, avaliado apenas em QA2 e QA5 com 0/2) saíram do escore proporcional
+desbalanceamento (QA4) e replicabilidade/código (QA5) em \textit{Sim}=1,0,
+\textit{Parcial}=0,5 e \textit{Não}=0,0, como escore descritivo distinto do
+risco de vazamento. Itens \textit{N/A} (\cite{abola_differentiating_2025} em modelagem estatística inferencial sem partição preditiva e \cite{ren_baseline_2026} em análise de correlação de linha de base, avaliado apenas em QA2 e QA5 com 0/2) saíram do escore proporcional
 (\texttt{nota\_qa\_pct}), agrupado nas faixas Alta ($\ge 80\%$), Média
 ($50\%$--$79\%$) e Baixa ($<50\%$).
 
-\textbf{Extração e risco de vazamento:} o autor extraiu os 38 campos no Parsifal
-e realizou segunda conferência integral, sem dupla extração nem cálculo de
+\textbf{Extração e risco de vazamento:} foram extraídos 38 campos no Parsifal
+e realizada uma segunda conferência integral, sem dupla extração nem cálculo de
 $\kappa$ (\cite{garritty_cochrane_2021}), validando tipo e veículo no Zotero e
 nos PDFs. Segundo a literatura de
 vazamento~\cite{kapoor_leakage_2023,vandewiele_overly_2021,djemaa_quantifying_2026},
-o risco reflete o relato: \textit{N/A} (sem modelo preditivo), \textit{Alto}
+o risco reflete o relato: N/A (sem validação preditiva treino/teste), \textit{Alto}
 (divisão por janela/gravação, mistura de sujeitos ou balanceamento de classes e
-pré-processamento pré-\textit{split}, anteriores à divisão treino/teste),
+pré-processamento aplicados antes da divisão treino/teste),
 \textit{Baixo} (divisão por sujeito e balanceamento/pré-processamento ausentes ou
 restritos ao treino), \textit{Moderado} (parcial ou sem detalhe do
 pré-processamento) e \textit{Indeterminado} (sem dados).

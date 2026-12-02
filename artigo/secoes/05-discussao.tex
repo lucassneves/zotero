@@ -6,37 +6,35 @@ Há contraste entre adoção e rigor: \nFamDL/\nTotal\ (\pctFamDL) estudos usam 
 mas apenas \nRiscoBaixo/\nAplicaveisVaz\ (\pctRiscoBaixoAplic) apresentam risco
 baixo de vazamento de dados (\textit{data leakage}) segundo o relato, isto é,
 divisão por participante e balanceamento/pré-processamento restritos ao treino.
-Apesar dos \nCenPDDD/\nTotal\ (\pctCenPDDD) em PD$\times$DD, o trio do
-estudo-base~\cite{varghese_machine_2024} seguiu raro: CV aninhada
+Embora \nCenPDDD/\nTotal\ (\pctCenPDDD) avaliem PD$\times$DD como o estudo-base
+~\cite{varghese_machine_2024}, seus demais critérios seguem pouco adotados: CV aninhada
 (\nValAninhada/\nTotal), Bal.\ Acc.\ (\nMetBalAcc/\nTotal) e código
 (\nCodDisponivel/\nTotal).
 
-Risco alto de vazamento pré-\textit{split} eleva taxas:
-\cite{abioye_improving_2025} (100,00\%, 3 classes),
+Estudos com risco alto de vazamento pré-split estão entre os maiores valores
+reportados: \cite{abioye_improving_2025} (acurácia 100,00\% na base vocal com oversampling pré-split e citação nominal do PADS),
 \cite{zannat_label-efficient_2026} (AUROC 0,963), \cite{wang_parkinsons_2025}
-(92,39\%) e~\cite{yu_improved_2024} (92,15\%). Porém, risco baixo de vazamento
-também passa de 90\% em PD$\times$HC~\cite{sridhar_early_2026,ouabd_parkinsons_2026}
-(95,30\% \textit{10-fold}, 93,24\% PDNMS), ante taxas menores em 3
-classes~\cite{zeebaree_three-class_2027,wei_sgc-rml_2026} (72,28\%, AUC 0,825).
-Protocolos distintos não se comparam~\cite{pinto_neto_machine_2026,ouabd_overview_2026},
-pedindo corte por sujeito pré-janela, Bal.\ Acc./F1-macro/MCC, calibração, DD,
-código e cautela nos \textit{preprints} (\nPreprints).
+(92,39\%) e \cite{yu_improved_2024} (92,15\%). Porém, estudos com risco baixo
+também superam 90\% em PD$\times$HC (\cite{sridhar_early_2026} 95,30\%;
+\cite{ouabd_parkinsons_2026} 93,24\%, só PDNMS), e, entre os de risco baixo,
+os valores em 3 classes são
+menores (\cite{zeebaree_three-class_2026} 72,28\%; \cite{wei_sgc-rml_2026}
+AUC 0,825). Como cenários, métricas e protocolos diferem, não se pode atribuir a
+diferença ao vazamento~\cite{pinto_neto_machine_2026,ouabd_overview_2026}.
+Recomendam-se divisão por participante antes do janelamento, métricas
+balanceadas (Bal. Acc., F1-macro, MCC = correlação de Matthews), calibração, validação externa, foco em
+PD$\times$DD, código aberto e cautela com os 6 preprints.
 
 \subsection{Ameaças à Validade e Limitações}
 
 Partir de~\cite{varghese_machine_2024} e exigir \texttt{"PADS"} pode omitir quem
-cita só o PhysioNet~\cite{PhysioNet-parkinsons-disease-smartwatch-1.0.0} ou sem a
-sigla. Triagem e extração únicas, sem dupla revisão nem $\kappa$, tiveram
-checagem integral. Os \nPreprints\ \textit{preprints} geram viés
-(Tabela~\ref{tab:preprints}) sem busca no \textit{arXiv}/\textit{medRxiv}, e os
-\nRejCEDois\ CE2 (9 sem PADS/CI1, 1 pôster 30\%) ficaram sem QA
-completa.
-
-Critérios de qualidade metodológica \textbf{QA1--QA5} são \textit{ad hoc}, sobrepondo
-\textbf{QA3} ao risco de vazamento, com cortes (80\%, 50\%) sem validação
-externa. Refletem só o relato, logo omissão não implica ausência. Os 38 campos
-agruparam séries sem detalhar pré-processamento IMU
-(filtro, corte, janela/\textit{overlap}, escala), limitando o tema a notas, e a
-validação externa nula (\nValExtSim/\nTotal) confirmou-se nos
-\nMultiBase/\nTotal\ multibase e~\cite{abioye_improving_2025}. O detalhamento
-metodológico desta análise será ampliado em versão posterior.
+cita só o PhysioNet~\cite{PhysioNet-parkinsons-disease-smartwatch-1.0.0} ou omite
+a sigla. Os preprints vieram de citações e snowballing, sem busca no
+arXiv/medRxiv, o que enviesa a Tabela~\ref{tab:preprints}, e os 10 registros de
+CE2 (9 sem PADS/CI1 e 1 resumo de pôster) não passaram por QA completa. Triagem e
+extração foram feitas por um revisor, sem dupla revisão nem $\kappa$, mas com
+checagem integral. Os critérios QA1--QA5 são ad hoc, com QA3 sobreposta ao risco
+de vazamento e cortes (80\%, 50\%) sem validação externa; QA e risco refletem o
+relato, e omissão não implica ausência. Os 38 campos não detalharam o
+pré-processamento IMU (filtro, corte, janela/sobreposição, escala). O
+detalhamento metodológico será ampliado em versão posterior.

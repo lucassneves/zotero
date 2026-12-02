@@ -1,10 +1,12 @@
-\begin{table}[htbp]
+\par\addvspace{\intextsep}
+\noindent\begin{minipage}{\textwidth}
 \centering
-\caption{Protocolos de validação e risco de vazamento (QP4). *Multirrótulo, e $N=27$ exclui \nNaoAplicaveisVaz\ estudos sem modelo (N/A).}
+\captionof{table}{Protocolos de validação e risco de vazamento (QP4). *Multirrótulo, e $N=27$ exclui \nNaoAplicaveisVaz\ estudos estatísticos sem validação preditiva (N/A).}
 \label{tab:validacao}
 {\scriptsize
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{@{}l l l r@{}}
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{0.86}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X l r@{}}
 \toprule
 \textbf{Aspecto} & \textbf{Categorias (na ordem das contagens)} & \textbf{Contagens ($n$)} & \textbf{Denominador} \\
 \midrule
@@ -15,6 +17,7 @@ Momento balanceam. & Só no treino / Antes do split / Não rep. / N/A & 11; 4; 2
 Pré-proc. só no treino & Sim / Não / Não reportado / Não se aplica & 10; 4; 13; 2 & $N=27$ (+2 N/A) \\
 Risco de vazamento & Baixo / Moderado / Alto / Indeterminado / N/A & 10; 11; 4; 2; 2 & $N=27$ (+2 N/A) \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 }
-\end{table}
+\end{minipage}
+\par\addvspace{\intextsep}
